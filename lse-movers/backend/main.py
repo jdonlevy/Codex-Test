@@ -146,8 +146,8 @@ def _build_movers(
         symbols_used = len(tickers)
 
         latest_rows: List[Dict[str, object]] = []
-        for i in range(0, symbols_used, 100):
-            batch = tickers[i : i + 100]
+        for i in range(0, symbols_used, 95):
+            batch = tickers[i : i + 95]
             latest_rows.extend(_fetch_eod_for_symbols(client, batch, latest=True))
 
         if not latest_rows:
@@ -158,8 +158,8 @@ def _build_movers(
         if not previous_date:
             raise HTTPException(status_code=502, detail="Could not resolve previous trading date")
         previous_rows: List[Dict[str, object]] = []
-        for i in range(0, symbols_used, 100):
-            batch = tickers[i : i + 100]
+        for i in range(0, symbols_used, 95):
+            batch = tickers[i : i + 95]
             previous_rows.extend(_fetch_eod_for_symbols(client, batch, date=previous_date))
 
     latest_by_symbol = {row["symbol"]: row for row in latest_rows}
